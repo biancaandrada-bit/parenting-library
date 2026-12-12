@@ -224,19 +224,32 @@ async function semantic(q, k = 20) {
   const sc = e.vecs.map((v, i) => { let s = 0; for (let d = 0; d < qv.length; d++) s += qv[d] * v[d]; return [s, e.ids[i]]; });
   return sc.sort((a, b) => b[0] - a[0]).slice(0, k).map((x) => BY_ID[x[1]]).filter(Boolean);
 }
-const ASK_CACHE = {};
-async function ask(q) {
-  if (ASK_CACHE[q]) return ASK_CACHE[q];
+/* Ask conversations: {q0: {src: [ids], turns: [{q, text}]}}, last 20 kept on the device so follow-ups and answers survive a reload. */
+const CHAT_MAX = 20;
+const chatGet = (q0) => store.get("askChats", {})[q0];
+function chatSave(q0, chat) {
+  const all = store.get("askChats", {});
+  delete all[q0]; all[q0] = chat;
+  const ks = Object.keys(all); while (ks.length > CHAT_MAX) delete all[ks.shift()];
+  store.set("askChats", all);
+}
+async function ask(q, chat) {
+  const prev = chat.turns;
+  const qq = prev.length ? `${prev[prev.length - 1].q}\n${q}` : q;
   const kw = search(q).slice(0, 10);
   let sem = [];
-  try { sem = await semantic(q, 20); } catch (e) { console.warn("semantic", e); }
-  const cand = [], seen = new Set();
+  try { sem = await semantic(qq, 20); } catch (e) { console.warn("semantic", e); }
+  const seen = new Set(chat.src), fresh = [];
   for (const it of [...sem.slice(0, 12), ...kw, ...sem.slice(12)])
-    if (it && !seen.has(it.id) && it.category !== "off-topic") { seen.add(it.id); cand.push(it); if (cand.length >= 22) break; }
-  const src = cand.map((it, i) => `[${i + 1}] ${it.title} (by @${it.author}${it.credentials ? ", " + it.credentials : ""}; ${TYPE_LABEL[it.type] || it.type})
+    if (it && !seen.has(it.id) && it.category !== "off-topic") { seen.add(it.id); fresh.push(it.id); if (fresh.length >= (prev.length ? 10 : 22)) break; }
+  const srcIds = [...chat.src, ...fresh].slice(0, 45);
+  const cand = srcIds.map((id) => BY_ID[id]);
+  const src = cand.map((it, i) => it && `[${i + 1}] ${it.title} (by @${it.author}${it.credentials ? ", " + it.credentials : ""}; ${TYPE_LABEL[it.type] || it.type})
 Summary: ${it.summary}
-Key points: ${it.key_points.join(" | ")}${it.scripts.length ? "\nWhat to say: " + it.scripts.join(" | ") : ""}${it.caution ? "\nCaution: " + it.caution : ""}`).join("\n\n");
-  const prompt = `You are a warm, practical helper inside a parenting library app made for a new mom. A parent asks: «${q}»
+Key points: ${it.key_points.join(" | ")}${it.scripts.length ? "\nWhat to say: " + it.scripts.join(" | ") : ""}${it.caution ? "\nCaution: " + it.caution : ""}`).filter(Boolean).join("\n\n");
+  const convo = prev.length ? `This is a follow-up in an ongoing conversation. Earlier:\n${prev.map((t) => `Q: ${t.q}\nA: ${t.text}`).join("\n\n")}\n\nNow the parent asks: «${q}»
+Answer the new question in the context of the conversation. You may clarify, rephrase, compare or give concrete examples built on the sources, but keep the same rules.` : `A parent asks: «${q}»`;
+  const prompt = `You are a warm, practical helper inside a parenting library app made for a new mom. ${convo}
 
 Answer ONLY from the numbered sources below (summaries of saved Instagram/TikTok videos). Cite sources inline like [3] or [2][5] right after each piece of advice; when several sources say the same thing, cite them together. If the sources do not really answer the question, say so honestly in one sentence and suggest what to search instead. Never invent advice that is not in the sources.
 If it is an urgent safety/medical situation (e.g. choking, not breathing, seizure, high fever in a newborn), start with "**Call 112 (emergency) if…**" and then give the clear steps from the sources.
@@ -253,10 +266,10 @@ ${src}`;
     } catch (e) { err = e.name === "AbortError" ? "timed out" : e.message; console.warn(model, err); }
   }
   if (!text) throw new Error(err || "no answer");
-  return (ASK_CACHE[q] = { text, cand });
+  chat.src = srcIds; chat.turns = [...prev, { q, text }];
+  return chat;
 }
-function renderAnswer({ text, cand }) {
-  const cited = [];
+function renderAnswer(text, cand, cited) {
   const cite = (n) => { const it = cand[n - 1]; if (!it) return ""; if (!cited.includes(it)) cited.push(it);
     return `<a class="cite" href="#/item/${encodeURIComponent(it.id)}" title="${esc(it.title)}">${cited.indexOf(it) + 1}</a>`; };
   const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*]+)\*/g, "$1<i>$2</i>").replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (_, ns) => ns.split(/\s*,\s*/).map((n) => cite(+n)).join(""));
@@ -268,25 +281,50 @@ function renderAnswer({ text, cand }) {
     if (line.trim()) html += `<p>${inline(line.replace(/^#+\s*/, ""))}</p>`;
   }
   if (inList) html += "</ul>";
-  return `<div class="answer">${html}</div><div class="med small">${L("🩺 This is not medical advice — check with your doctor.", "🩺 Acesta nu este un sfat medical — verifică cu medicul tău.")}</div>
+  return `<div class="answer">${html}</div>`;
+}
+const ONLY_LIB = () => L("🔒 Answers come only from the videos in this library — nothing is searched on the internet.",
+  "🔒 Răspunsurile vin doar din videoclipurile din această bibliotecă — nu se caută nimic pe internet.");
+function renderChat(q0, chat, pending, err) {
+  const cand = chat.src.map((id) => BY_ID[id]), cited = [];
+  const turns = chat.turns.map((t, i) => (i ? `<div class="askq">${esc(t.q)}</div>` : "") + renderAnswer(t.text, cand, cited)).join("");
+  const wait = pending ? `<div class="askq">${esc(pending)}</div>` + (err ? `<div class="muted">${L("✨ Couldn't get an AI answer", "✨ Nu am putut obține un răspuns AI")} (${esc(err)}). <button class="btn ghost sm" data-askf="${esc(pending)}">${L("Try again", "Încearcă din nou")}</button></div>`
+    : `<div class="asking"><span class="spin"></span> ${L("Reading the videos for you…", "Citesc videoclipurile pentru tine…")}</div>`) : "";
+  return `<div class="askhead">${L("✨ Answer from your videos", "✨ Răspuns din videoclipurile tale")}</div><div class="onlylib">${ONLY_LIB()}</div>${turns}${wait}
+    <form class="follow" data-q0="${esc(q0)}"><input name="fq" autocomplete="off" enterkeyhint="send" placeholder="${L("Ask a follow-up…", "Întreabă mai departe…")}" ${pending && !err ? "disabled" : ""}><button class="btn" ${pending && !err ? "disabled" : ""} aria-label="${L("Send", "Trimite")}">➤</button></form>
+    <div class="med small">${L("🩺 This is not medical advice — check with your doctor.", "🩺 Acesta nu este un sfat medical — verifică cu medicul tău.")}</div>
     ${cited.length ? `<h3>${L("Sources used", "Surse folosite")}</h3><div class="list">${cited.map((it, i) => card(it, i + 1)).join("")}</div>` : ""}`;
 }
 /* anonymous usage stats (Microsoft Clarity, only on the live site) */
 function track(ev, tags) {
   try { if (!window.clarity) return; clarity("event", ev); for (const k in tags || {}) clarity("set", k, String(tags[k]).slice(0, 200)); } catch {}
 }
-async function runAsk(q) {
-  track("ai_question", { ai_q: q });
+async function runAsk(q0, follow) {
+  track(follow ? "ai_followup" : "ai_question", { ai_q: follow || q0 });
   const box = $("#askBox");
   if (!box) return;
-  box.innerHTML = `<div class="asking"><span class="spin"></span> ${L("Reading the videos for you…", "Citesc videoclipurile pentru tine…")}</div>`;
+  const chat = chatGet(q0) || { src: [], turns: [] };
+  if (!follow && chat.turns.length) { box.innerHTML = renderChat(q0, chat); return; }
+  const q = follow || q0;
+  box.innerHTML = chat.turns.length ? renderChat(q0, chat, q) : `<div class="asking"><span class="spin"></span> ${L("Reading the videos for you…", "Citesc videoclipurile pentru tine…")}</div>`;
   try {
-    const r = await ask(q);
-    if ($("#askBox") === box) box.innerHTML = `<div class="askhead">${L("✨ Answer from your videos", "✨ Răspuns din videoclipurile tale")}</div>` + renderAnswer(r);
+    await ask(q, chat);
+    chatSave(q0, chat);
+    if ($("#askBox") === box) { box.innerHTML = renderChat(q0, chat); if (follow) box.querySelectorAll(".askq")[chat.turns.length - 2]?.scrollIntoView({ behavior: "smooth", block: "start" }); }
   } catch (e) {
-    if ($("#askBox") === box) box.innerHTML = `<div class="muted">${L("✨ Couldn't get an AI answer", "✨ Nu am putut obține un răspuns AI")} (${esc(e.message)}). <button class="btn ghost sm" data-ask="${esc(q)}">${L("Try again", "Încearcă din nou")}</button></div>`;
+    const m = e.name === "AbortError" ? "timed out" : e.message;
+    if ($("#askBox") !== box) return;
+    box.innerHTML = chat.turns.length ? renderChat(q0, chat, q, m)
+      : `<div class="muted">${L("✨ Couldn't get an AI answer", "✨ Nu am putut obține un răspuns AI")} (${esc(m)}). <button class="btn ghost sm" data-ask="${esc(q0)}">${L("Try again", "Încearcă din nou")}</button></div>`;
   }
 }
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest(".follow");
+  if (!f) return;
+  e.preventDefault();
+  const v = f.fq.value.trim();
+  if (v) { f.fq.blur(); runAsk(f.dataset.q0, v); }
+});
 
 /* ---------- where to buy / watch ---------- */
 const enc = encodeURIComponent;
@@ -985,7 +1023,8 @@ const boxOf = (s) => () => $(s)?.closest(".box");
 const TOUR_STEPS = [
   { q: 1, r: "#/", s: "#q", t: L("🔍 Ask or search anything", "🔍 Întreabă sau caută orice"),
     x: () => L("Type a question or just a word here. Typos and mixing Romanian with English are totally fine.", "Scrie aici o întrebare sau doar un cuvânt. Greșelile de scriere și amestecul de română cu engleză sunt în regulă.")
-      + " " + (apiKey() ? L("You'll also get a short AI answer with sources.", "Primești și un răspuns scurt de la AI, cu surse.")
+      + " " + (apiKey() ? L("You'll also get a short AI answer with sources, built only from the videos here (not from the internet). Under it you can keep asking follow-up questions, like a chat; conversations are kept on this device.",
+        "Primești și un răspuns scurt de la AI, cu surse, făcut doar din videoclipurile de aici (nu de pe internet). Sub el poți continua cu alte întrebări, ca într-un chat; conversațiile rămân salvate pe acest dispozitiv.")
       : L("Want written answers too? Add a free AI key in More.", "Vrei și răspunsuri scrise? Adaugă o cheie AI gratuită în Mai mult.")) },
   { q: 1, r: "#/", s: ".askcard", t: L("💡 Not sure what to ask?", "💡 Nu știi ce să întrebi?"),
     x: L("Example questions change here every few seconds. Tap one to see how searching works.", "Aici apar pe rând întrebări-exemplu. Atinge una ca să vezi cum funcționează căutarea.") },
@@ -1185,6 +1224,7 @@ document.addEventListener("click", async (e) => {
   if (more) { paged.state[more.dataset.more] += 30; route(true); return; }
   if (t.closest("[data-shuffle]")) { e.preventDefault(); BEST_SEED = Math.random(); route(true); return; }
   if (t.closest("[data-ask]")) { runAsk(t.closest("[data-ask]").dataset.ask); return; }
+  if (t.closest("[data-askf]")) { const f = t.closest("#askBox")?.querySelector(".follow"); if (f) runAsk(f.dataset.q0, t.closest("[data-askf]").dataset.askf); return; }
   if (t.closest("[data-car]")) { const c = $(".car"); c.scrollBy({ left: c.clientWidth * +t.closest("[data-car]").dataset.car, behavior: "smooth" }); return; }
   if (t.closest("[data-newseen]")) store.set("newSeen", t.closest("[data-newseen]").dataset.newseen);
   if (t.closest(".reminder")) { t.closest(".reminder").classList.toggle("open"); return; }
@@ -1267,7 +1307,7 @@ document.addEventListener("click", async (e) => {
     const settings = { ...store.get("settings", {}) };
     if (!$("#bkKey")?.checked) delete settings.key;
     const data = { app: "parenting-library", version: 1, saved: new Date().toISOString(),
-      favs: store.get("favs", []), notes: store.get("notes", {}), feedback: store.get("feedback", {}), settings };
+      favs: store.get("favs", []), notes: store.get("notes", {}), feedback: store.get("feedback", {}), askChats: store.get("askChats", {}), settings };
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
     a.download = `parenting-library-backup-${data.saved.slice(0, 10)}.json`;
@@ -1289,6 +1329,7 @@ document.addEventListener("change", async (e) => {
     store.set("favs", favs);
     store.set("notes", { ...store.get("notes", {}), ...(d.notes || {}) });
     store.set("feedback", { ...store.get("feedback", {}), ...(d.feedback || {}) });
+    store.set("askChats", { ...(d.askChats || {}), ...store.get("askChats", {}) });
     const s = store.get("settings", {}), bs = d.settings || {};
     store.set("settings", { ...bs, ...s, key: s.key || bs.key });
     route(true);
