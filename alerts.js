@@ -1,6 +1,6 @@
 "use strict";
-const alertURL = "https://parenting-alerts.biancaandradabusiness.workers.dev/subscribe";
-const pushKey = "BHzjU8BZUV5rx158KHly0NiBHLDYq8JqLl-o8BQ_ZxHzIM5cgyk1MW96dPEx0V4IXz1173GPG5jMQSRNaY-GKJU";
+const alertURL = LibraryCore.service + "/subscribe";
+const pushKey = LibraryCore.therapy ? "BO8Vzb6cr87MwhWKpNok2bh0Br0RDh-VdYYHBqyPfJVRwzU1JPnQXFYfHWa1L5PSELFd6a8Y9EfsHvv6AJC41L8" : "BHzjU8BZUV5rx158KHly0NiBHLDYq8JqLl-o8BQ_ZxHzIM5cgyk1MW96dPEx0V4IXz1173GPG5jMQSRNaY-GKJU";
 function alertExamples() {
   return `<p>${L("Examples", "Exemple")}</p><ul class="points">
     <li>${L("12 new videos added. See what’s new!", "Am adăugat 12 videoclipuri. Vezi ce e nou!")}</li>
@@ -8,6 +8,7 @@ function alertExamples() {
     <li>${L("💛 Hey, just a reminder: the library is here whenever you need a hand.", "💛 Hei, nu uita că biblioteca e aici pentru tine, oricând ai nevoie de ajutor.")}</li></ul>`;
 }
 function alertGuide() {
+  if (LibraryCore.therapy) return `<h2>${L("Notifications", "Notificări")}</h2><p>${L("Select what you want, save and allow notifications. On iPhone, first install from Safari → Share → Add to Home Screen.", "Alege ce dorești, salvează și permite notificările. Pe iPhone instalează întâi din Safari → Partajează → Adaugă pe ecranul principal.")}</p><p>${L("Example: A new idea is ready for you. Private entries never appear on the lock screen.", "Exemplu: Ai o idee nouă pentru azi. Notițele private nu apar pe ecranul blocat.")}</p>`;
   return `<h2>🔔 ${L("Notifications", "Notificări")}</h2>
     <video src="img/alerts-${LANG}.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:12px" aria-label="${L("Notification tutorial", "Tutorial notificări")}"></video>
     <p>${L("On iPhone, first open the site in Safari → Share → Add to Home Screen and launch it from the new icon.", "Pe iPhone, deschide întâi site-ul în Safari → Partajează → Adaugă pe ecranul principal și pornește aplicația din pictograma nouă.")}</p>
@@ -20,7 +21,7 @@ function alertInvite() {
       !("Notification" in window && "PushManager" in window && "serviceWorker" in navigator) ||
       Notification.permission === "denied") return "";
   return `<form id="alertInvite" class="box"><b>🔔 ${L("Stay in the loop", "Ținem legătura?")}</b>
-    <p>${L("Library updates, a daily fun fact and a friendly reminder every 14 days. Change any of them in More.", "Noutăți, curiozitatea zilei și un memento la 14 zile. Le poți opri separat din Mai mult.")}</p>
+    <p>${L("Library updates, a daily idea and a friendly reminder every 14 days. Change any of them in More.", "Noutăți, ideea zilei și un memento la 14 zile. Le poți opri separat din Mai mult.")}</p>
     <button type="submit" class="btn sm">${L("Enable notifications", "Activează notificările")}</button>
     <button type="button" class="chip" data-later>${L("Not now", "Nu acum")}</button>
     <span role="status"></span></form>`;
@@ -38,7 +39,7 @@ function alertsPanel() {
     ${supported ? `<form id="alertForm">
       ${saved ? "" : `<p class="muted">${L("Not active yet. Save and allow notifications to start.", "Încă nu sunt active. Salvează și permite notificările pentru a începe.")}</p>`}
       <p><label><input type="checkbox" name="updates" ${p.updates ? "checked" : ""}> ${L("Library updates", "Actualizări ale bibliotecii")}</label></p>
-      <p><label><input type="checkbox" name="daily" ${p.daily ? "checked" : ""}> ${L("Daily fun fact · 9 AM (Romania)", "Fun fact-ul zilei · 09:00 (ora României)")}</label></p>
+      <p><label><input type="checkbox" name="daily" ${p.daily ? "checked" : ""}> ${LibraryCore.therapy ? L("Daily idea · 9 AM (Romania)", "Ideea zilei · 09:00 (ora României)") : L("Daily fun fact · 9 AM (Romania)", "Fun fact-ul zilei · 09:00 (ora României)")}</label></p>
       <p><label><input type="checkbox" name="reminder" ${p.reminder ? "checked" : ""}> ${L("A friendly reminder every 14 days", "Un memento prietenos la fiecare 14 zile")}</label></p>
       <p class="muted">${L("For this device only. Uncheck all and save to unsubscribe.", "Doar pe acest dispozitiv. Pentru dezabonare, debifează tot și salvează.")}</p>
       <button class="btn ghost" type="submit">${L("Save notifications", "Salvează notificările")}</button>

@@ -2,6 +2,14 @@ self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
 self.addEventListener("push", event => event.waitUntil(notify(event.data.json())));
 async function notify({daily, lang, reminder, count, since}) {
   const ro = lang === "ro";
+  if (self.registration.scope.includes("/therapy-library/")) {
+    const body = daily ? (ro ? "Ai o idee nouă pentru azi." : "A new idea is ready for you.")
+      : reminder ? (ro ? "Un moment pentru tine, când ai timp." : "A moment for you, whenever you’re ready.")
+      : (ro ? "Ai noutăți în bibliotecă." : "There’s something new in your library.");
+    return self.registration.showNotification(ro ? "Bibliotecă" : "Library", {
+      body, tag: daily ? "daily" : reminder ? "reminder" : "updates", data: {path: daily ? "./#/fact/" : "./#/"}
+    });
+  }
   let body = ro ? "Biblioteca a fost actualizată. Vezi ce e nou!" : "The library has been updated. See what’s new!";
   let path = "./#/";
   if (daily) {

@@ -295,12 +295,7 @@ function renderChat(q0, chat, pending, err) {
     <div class="med small">${L("🩺 This is not medical advice — check with your doctor.", "🩺 Acesta nu este un sfat medical — verifică cu medicul tău.")}</div>
     ${cited.length ? `<h3>${L("Sources used", "Surse folosite")}</h3><div class="list">${cited.map((it, i) => card(it, i + 1)).join("")}</div>` : ""}`;
 }
-/* anonymous usage stats (Microsoft Clarity, only on the live site) */
-function track(ev, tags) {
-  try { if (!window.clarity) return; clarity("event", ev); for (const k in tags || {}) clarity("set", k, String(tags[k]).slice(0, 200)); } catch {}
-}
 async function runAsk(q0, follow) {
-  track(follow ? "ai_followup" : "ai_question", { ai_q: follow || q0 });
   const box = $("#askBox");
   if (!box) return;
   const chat = chatGet(q0) || { src: [], turns: [] };
@@ -475,8 +470,7 @@ function helpPage() {
   const H = helpSet();
   return `<h1>${L("🆘 Help lines", "🆘 Linii de ajutor")}</h1>
     <p class="muted">${L("You are not alone. Asking for help is a strong thing to do.", "Nu ești singură. Să ceri ajutor e un lucru curajos.")} ${L("Numbers for", "Numere pentru")} <b>${esc(cName(HOME()))}</b> · <a href="#/settings">${L("change country", "schimbă țara")}</a></p>
-    <div class="helplist">${H.lines.map(([e, n, d, h]) => `<div class="helpitem ${n === H.sos ? "sos" : ""}"><div><b>${e} ${esc(d)}</b>${h ? `<small>${esc(h)}</small>` : ""}</div>
-      <a class="btn ${n === H.sos ? "" : "ghost"}" href="tel:${n.replace(/[\s-]/g, "")}">📞 ${n}</a></div>`).join("")}</div>
+    ${LibraryCore.helpLines(H)}
     <p class="muted small">${L("Other countries:", "Alte țări:")} <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com ↗</a>.
       ${L("You can hide the help bar at the bottom of pages in More → Help lines.", "Poți ascunde bara de ajutor de la finalul paginilor din Mai mult → Linii de ajutor.")}</p>`;
 }
@@ -555,15 +549,8 @@ function factKey(f) {
   return `${f.id}-${h.toString(36)}`;
 }
 async function shareLink(button) {
-  const url = new URL(location.pathname, location.origin);
-  url.hash = button.dataset.share;
-  const text = button.dataset.text;
-  try {
-    if (navigator.share) return await navigator.share({ text, url: url.href });
-    await navigator.clipboard.writeText(`${text}\n${url.href}`);
+  if (await LibraryCore.share(button.dataset.text, button.dataset.share)) {
     button.textContent = L("Link copied", "Link copiat");
-  } catch (e) {
-    if (e.name !== "AbortError") prompt(L("Copy link", "Copiază linkul"), url.href);
   }
 }
 async function showFact(key) {
@@ -614,6 +601,7 @@ function home() {
     <button id="factBtn" class="factbtn" type="button" aria-label="${L("Did you know? Fact of the day", "Știai că…? Fun fact-ul zilei")}">${PFIG()}</button></div>
     ${newPill()}
     ${alertInvite()}
+    ${FamilyTools.links()}
     <div class="askcard"><b>✨ ${L("Ask anything", "Întreabă orice")}</b><span class="muted">${L("e.g.", "ex.")}</span>
       <a class="chip soft" id="exRot" href="#/browse?q=${encodeURIComponent(ex[0])}">${esc(ex[0])}</a></div>
     ${groups}
@@ -784,10 +772,7 @@ function item(id) {
     .map((o) => [o.tags.filter((t) => it.tags.includes(t)).length * 2 + (o.category === it.category ? 1 : 0) + (o.dedupe && o.dedupe === it.dedupe ? 5 : 0), o])
     .filter((x) => x[0] >= 3).sort((a, b) => b[0] - a[0]).slice(0, 5).map((x) => x[1]);
   AFTER.push(() => {
-    setSpeed();
     addCaptions(id, $("video.vid"));
-    const car = $(".car"), dots = $(".cardots");
-    if (car && dots) car.addEventListener("scroll", () => { dots.textContent = `${Math.round(car.scrollLeft / car.clientWidth) + 1} / ${car.children.length} · ${L("swipe", "glisează")} ⟷`; }, { passive: true });
     if (!prefs().autoplay || it.sensitive) return;
     const v = $(".vid") || $(".aud") || $(".car video");
     if (v && v.play) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
@@ -862,8 +847,8 @@ function libAgg(tab) {
   for (const r of Object.values(agg)) r.cat = Object.entries(r.sub).sort((a, b) => b[1] - a[1])[0]?.[0] || "other";
   return Object.values(agg).sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name));
 }
-function library(params) {
-  const tab = params.get("t") || "books", sub = params.get("s");
+function library(params, people = false) {
+  const tab = people ? (params.get("t") === "people" ? "people" : "creators") : params.get("t") || "books", sub = params.get("s");
   let rows = libAgg(tab);
   const pic = (k, r) => (k === "creators" ? avatar(r.name, r.plat) : k !== "prompts" && LIBIMG[`${k}:${r.k}`]) || null;
   const img = (r) => pic(tab, r) || r.items.slice().sort((a, b) => !!a.sensitive - !!b.sensitive || b.useful - a.useful)[0].thumb;
@@ -896,7 +881,8 @@ function library(params) {
       gifts: "idei de cadouri, amintiri și tradiții", prompts: "prompturi AI care au ajutat mămicile", people: "experți citați", creators: "creatori de la care ai salvat videoclipuri" }[tab]
     : { books: "books mentioned or recommended", products: "products recommended or found helpful", media: "shows, channels, games & apps recommended",
       gifts: "gift ideas, keepsakes & traditions", prompts: "AI prompts that helped moms", people: "experts cited", creators: "creators you saved videos from" }[tab];
-  return `<h1>${L("Library", "Bibliotecă")}</h1><div class="hscroll tabs4">${tabs}</div>${subRow}
+  return (people ? `<h1>${L("Creators & experts", "Creatori și experți")}</h1>${LibraryCore.peopleTabs(tab)}` :
+    `<h1>${L("Library", "Bibliotecă")}</h1><a class="chip soft" href="#/people">${L("Creators & experts", "Creatori și experți")} →</a><div class="hscroll tabs4">${tabs}</div>${subRow}`) + `
     <p class="muted">${rows.length} ${note}.${["books", "products", "media", "people"].includes(tab) ? L(" Pictures come from web searches — they may occasionally be wrong.", " Pozele vin din căutări pe internet — uneori pot fi greșite.") : ""}</p>
     ${paged(rows, "lib" + tab + sub, libCard, tab === "prompts" ? "plist" : "lgrid")}`;
 }
@@ -957,9 +943,6 @@ function settings() {
       <button class="btn ghost" id="bkLoad">⬆️ ${L("Restore from a copy", "Restaurează dintr-o copie")}</button>
       <input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <div id="bkMsg" class="keymsg"></div></div>
-    <div class="box beta"><h3 style="margin-top:0">🧪 ${L("You're a beta tester", "Ești beta tester")}</h3>
-      <p class="muted small">${L("Thank you for trying the app! To improve it for you, it records anonymous usage (which pages and buttons are used, searches) with Microsoft Clarity. Your notes, saved videos and AI key are never sent.",
-        "Mulțumesc că testezi aplicația! Ca s-o fac mai bună pentru tine, înregistrează anonim cum e folosită (ce pagini și butoane, căutările) cu Microsoft Clarity. Notițele, videoclipurile salvate și cheia AI nu sunt trimise niciodată.")}</p></div>
     <div class="box"><h3 style="margin-top:0">${L("🏷️ Category feedback", "🏷️ Feedback categorii")}</h3><p class="muted">${n} ${L("items with feedback on this device.", "elemente cu feedback pe acest dispozitiv.")}</p>
       <button class="btn" id="exportFb" ${n ? "" : "disabled"}>${L("Copy feedback", "Copiază feedback-ul")}</button>
       <button class="btn ghost" id="clearFb" ${n ? "" : "disabled"}>${L("Clear", "Șterge")}</button></div>
@@ -984,7 +967,6 @@ function modal(html, cls = "") {
 }
 function closeModal() { const m = $(".modal"); if (m) { m.remove(); store.set("tourSeen", 1); } }
 function playTut(k, auto = true) {
-  if (!TOUR) track("tutorial_video_" + k);
   const id = encodeURIComponent(tutVid(k));
   if (!id) return;
   document.querySelectorAll("video,audio").forEach((m) => m.pause());
@@ -1164,13 +1146,12 @@ function startTour(kind) {
   el.innerHTML = `<div class="tour-ring"></div><div class="tour-card" role="dialog" aria-modal="true" aria-live="polite"></div>`;
   document.body.append(el);
   TOUR = { full, el, steps: TOUR_STEPS.filter((s) => full || s.q), i: 0, n: 0, target: null };
-  track("tour_start_" + (full ? "full" : "quick"));
   tourGo(0);
 }
 async function tourGo(i) {
   const T = TOUR;
   if (!T || i < 0) return;
-  if (i >= T.steps.length) { track("tour_finished_" + (T.full ? "full" : "quick")); return endTour(); }
+  if (i >= T.steps.length) return endTour();
   const st = T.steps[i], n = ++T.n;
   T.i = i; T.target = null; T.el.classList.add("busy");
   if (!st.m && $(".modal")) $(".modal").remove();
@@ -1215,7 +1196,6 @@ function tourPlace() {
 }
 function endTour() {
   if (!TOUR) return;
-  if (TOUR.i < TOUR.steps.length - 1) track("tour_skipped", { tour_step: TOUR.i + 1 });
   TOUR.el.remove(); TOUR = null; $(".modal")?.remove();
   for (const k in SCROLL) delete SCROLL[k];
   (location.hash || "#/") === "#/" ? scrollTo(0, 0) : (location.hash = "#/");
@@ -1223,35 +1203,8 @@ function endTour() {
 addEventListener("resize", tourPlace);
 addEventListener("scroll", tourPlace, { passive: true });
 // No sound behind the tour: pause any video that starts (e.g. autoplay on the item page).
-document.addEventListener("play", (e) => { if (!TOUR && e.target.closest?.(".pl")) track("video_play"); if (TOUR) e.target.pause(); else if (e.target.closest?.(".pl") && !HOLD) e.target.playbackRate = SPEED; }, true);
-/* playback speed: 1× → 1.5× → 2× button, and hold the right side of a video for 2× */
-let SPEED = 1, HOLD = null;
-function setSpeed() {
-  document.querySelectorAll(".pl video").forEach((v) => { v.defaultPlaybackRate = v.playbackRate = SPEED; });
-  document.querySelectorAll("[data-spd]").forEach((b) => { b.textContent = SPEED + "×"; b.classList.toggle("on", SPEED !== 1); });
-}
-document.addEventListener("pointerdown", (e) => {
-  const v = e.target.closest?.(".pl video");
-  if (!v || TOUR || e.button > 0) return;
-  const r = v.getBoundingClientRect();
-  if (e.clientX < r.left + r.width * 0.6 || e.clientY > r.bottom - 56) return;
-  const h = HOLD = { v, used: false, timer: setTimeout(() => {
-    h.used = true; v.playbackRate = 2; if (v.paused) v.play().catch(() => {});
-    v.closest(".pl").classList.add("fast");
-  }, 300) };
-}, true);
-const endHold = () => {
-  if (!HOLD) return;
-  const h = HOLD; HOLD = null; clearTimeout(h.timer);
-  if (h.used) {
-    h.v.playbackRate = SPEED; h.v.closest(".pl")?.classList.remove("fast");
-    const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
-    document.addEventListener("click", stop, { capture: true, once: true });
-    setTimeout(() => document.removeEventListener("click", stop, true), 400);
-  }
-};
-["pointerup", "pointercancel"].forEach((n) => document.addEventListener(n, endHold, true));
-document.addEventListener("contextmenu", (e) => { if (HOLD || e.target.closest?.(".pl video")) e.preventDefault(); }, true);
+document.addEventListener("play", (e) => { if (TOUR) e.target.pause(); }, true);
+const SPEED = 1;
 addEventListener("keydown", (e) => {
   if (TOUR) {
     if (e.key === "Escape") endTour();
@@ -1289,7 +1242,6 @@ document.addEventListener("click", async (e) => {
   if (t.closest(".reminder")) { t.closest(".reminder").classList.toggle("open"); return; }
   const jb = t.closest("[data-jump]");
   if (jb) { const d = document.getElementById(jb.dataset.jump); if (d) { if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
-  if (t.closest("[data-spd]")) { SPEED = SPEED === 1 ? 1.5 : SPEED === 1.5 ? 2 : 1; setSpeed(); return; }
   if (t.closest("#reveal")) { const g = t.closest(".sensgate"); g.classList.remove("sensgate"); t.closest("#reveal").remove(); return; }
   const share = t.closest("[data-share]");
   if (share) { shareLink(share); return; }
@@ -1301,7 +1253,6 @@ document.addEventListener("click", async (e) => {
     const favs = store.get("favs", []), i = favs.indexOf(id);
     i >= 0 ? favs.splice(i, 1) : favs.unshift(id);
     store.set("favs", favs);
-    track(i >= 0 ? "unsave" : t.id === "fav" ? "save_button" : "save_heart_on_video");
     const fb = $("#fav"), pb = $("[data-plfav]");
     if (fb) fb.textContent = i >= 0 ? L("🤍 Save", "🤍 Salvează") : L("❤️ Saved", "❤️ Salvat");
     if (pb) { pb.textContent = i >= 0 ? "🤍" : "❤️"; pb.classList.toggle("on", i < 0); pb.classList.remove("pop"); void pb.offsetWidth; pb.classList.add("pop"); }
@@ -1332,7 +1283,7 @@ document.addEventListener("click", async (e) => {
     try { await navigator.clipboard.writeText(txt); t.textContent = L("Copied ✓", "Copiat ✓"); }
     catch { const w = window.open(); w.document.body.innerText = txt; }
   }
-  if (t.closest("#factBtn") && !TOUR) { store.set("factDay", todayN()); pandaState(); showFact(); track("fact_open"); return; }
+  if (t.closest("#factBtn") && !TOUR) { store.set("factDay", todayN()); pandaState(); showFact(); return; }
   if (t.id === "fbLock") { t.hidden = true; $("#fbPw").hidden = false; $("#fbPw").focus(); return; }
   if (t.id === "fbOff" || t.id === "fbSend") {
     const off = t.id === "fbOff";
@@ -1357,7 +1308,6 @@ document.addEventListener("click", async (e) => {
     if (!ok) { alert(L("Couldn't send — check your internet and try again.", "Nu s-a putut trimite — verifică internetul și încearcă din nou.")); return; }
     off ? (cur.off = true) : (cur.sent = true);
     fb[id] = cur; store.set("feedback", fb);
-    track(off ? "feedback_not_parenting" : "feedback_category");
     const b = $("#fbOff");
     if (off && b) b.disabled = true, b.textContent = L("✓ Reported as not about parenting. Thank you!", "✓ Raportat ca nefiind despre parenting. Mulțumim!"), b.classList.remove("soft");
     else if ($("#fbSent")) $("#fbSent").textContent = L("✓ Sent. Thank you!", "✓ Trimis. Mulțumim!");
@@ -1466,11 +1416,13 @@ function route(keepScroll) {
   const params = new URLSearchParams(qs || "");
   const parts = path.split("/").filter(Boolean);
   const tab = parts[0] || "home";
-  document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
+  const active = tab === "people" ? "library" : FamilyTools.has(tab) ? "home" : tab;
+  document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === active));
   $("#q").value = params.get("q") || "";
   document.querySelectorAll("video,audio").forEach((m) => m.pause());
   AFTER = [];
   const html = tab === "item" ? item(decodeURIComponent(parts[1])) : tab === "browse" ? browse(params) : tab === "library" ? library(params)
+    : tab === "people" ? library(params, true) : FamilyTools.has(tab) ? FamilyTools.page(tab)
     : tab === "collections" ? collections() : tab === "saved" ? saved() : tab === "settings" ? settings() : tab === "help" ? helpPage() : home();
   const y = scrollY;
   const root = ["home", "saved", "settings", "library"].includes(tab) || (tab === "browse" && ![...params.keys()].length);
@@ -1483,14 +1435,13 @@ function route(keepScroll) {
   view.innerHTML = (root ? "" : `<div class="backbar"><button class="back" id="back">${L("← Back", "← Înapoi")}</button></div>`) + reminder + html + helpBar;
   scrollTo(0, keepScroll === true ? y : tab !== "item" && SCROLL[location.hash] ? SCROLL[location.hash] : 0);
   AFTER.forEach((f) => f());
+  LibraryCore.mount(tab);
   if (tab === "fact") {
     history.replaceState(null, "", location.pathname + "#/");
     if (!parts[1]) { store.set("factDay", todayN()); pandaState(); }
     showFact(parts[1]);
   }
   addScrollDots();
-  track("page_" + tab, params.get("q") ? { search: params.get("q") } : tab === "item" ? { video: decodeURIComponent(parts[1] || "") } : null);
-  if (params.get("q")) track("search");
 }
 addEventListener("hashchange", (e) => {
   SCROLL["#" + (e.oldURL.split("#")[1] || "")] = LAST_Y;
