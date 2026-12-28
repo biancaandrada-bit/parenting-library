@@ -613,6 +613,7 @@ function home() {
   return `<div class="hello"><h1>${L("Hi! 👋", "Bună! 👋")}</h1><span class="muted">${vis.length} ${L("videos, summarised & organised", "videoclipuri, rezumate și organizate")}</span>
     <button id="factBtn" class="factbtn" type="button" aria-label="${L("Did you know? Fact of the day", "Știai că…? Fun fact-ul zilei")}">${PFIG()}</button></div>
     ${newPill()}
+    ${alertInvite()}
     <div class="askcard"><b>✨ ${L("Ask anything", "Întreabă orice")}</b><span class="muted">${L("e.g.", "ex.")}</span>
       <a class="chip soft" id="exRot" href="#/browse?q=${encodeURIComponent(ex[0])}">${esc(ex[0])}</a></div>
     ${groups}
@@ -973,6 +974,7 @@ function learnBtns(gift = true) {
   const vids = ["short", "long"].filter(tutVid);
   return `<div class="learnrow"><button class="btn" data-tour="quick">${L("🧭 Quick tour", "🧭 Tur rapid")}</button><button class="btn ghost" data-tour="full">${L("🗺️ Full tour", "🗺️ Tur complet")}</button></div>
     ${vids.length ? `<div class="learnrow">${vids.map((k) => `<button class="btn ghost" data-tutvid="${k}">${k === "short" ? L("▶️ Short video (~3 min)", "▶️ Video scurt (~3 min)") : L("▶️ Detailed video (~6 min)", "▶️ Video detaliat (~6 min)")}</button>`).join("")}</div>` : ""}
+    <div class="learnrow"><button class="btn ghost" data-alertguide>🔔 ${L("Notifications & examples", "Notificări și exemple")}</button></div>
     ${gift ? `<div class="learnrow"><button class="btn ghost" data-gift>💌 ${L("Bianca's card", "Felicitarea de la Bianca")}</button></div>` : ""}`;
 }
 function modal(html, cls = "") {
@@ -991,6 +993,7 @@ function playTut(k, auto = true) {
   modal(`<div class="vwrap"><iframe id="tutFrame" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=${auto ? 1 : 0}&rel=0&cc_load_policy=1&enablejsapi=1" title="${L("Tutorial video", "Video tutorial")}"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     ${ch.length ? `<div class="tutch"><b>${L("⏱️ Jump to", "⏱️ Sari la")}</b>${ch.map(([s, n]) => `<button class="chip" data-seek="${s}"><span>${ts(s)}</span> ${esc(n)}</button>`).join("")}</div>` : ""}
+    <button class="chip" data-alertguide>🔔 ${L("Notifications & examples", "Notificări și exemple")}</button>
     <a class="small" href="https://youtu.be/${id}" target="_blank" rel="noopener">${L("Open on YouTube ↗", "Deschide pe YouTube ↗")}</a>`, "vidcard");
 }
 function tutSeek(s) {
@@ -1126,6 +1129,8 @@ const TOUR_STEPS = [
   { q: 1, m: 1, s: () => { if (!$(".vidcard")) playTut("short", false); return $(".vidcard"); }, t: L("▶️ Tutorial videos, right in the app", "▶️ Videoclipuri tutorial, direct în aplicație"),
     x: L("The tutorial videos play right here. Tap a time stamp under the video to jump straight to the part you need.",
       "Videoclipurile tutorial pornesc chiar aici. Atinge un moment de sub video ca să sari direct la partea care te interesează.") },
+  { q: 1, r: "#/settings", s: "#alertsBox", t: L("🔔 Notifications", "🔔 Notificări"),
+    x: L("Choose library updates, the daily fun fact or a friendly reminder every 14 days. Save, then allow notifications.", "Alege actualizări, curiozitatea zilei sau un memento la 14 zile. Salvează, apoi permite notificările.") },
   { q: 1, r: "#/settings", s: () => $("#keyIn")?.closest(".box"), t: L("✨ AI answers (optional)", "✨ Răspunsuri AI (opțional)"),
     x: () => L("Get a free Google Gemini key at " + keyLink() + ", tap Create API key, copy it and paste it here. Then you get written answers with sources. It stays only on this device.",
       "Ia o cheie Google Gemini gratuită de pe " + keyLink() + ", apasă Create API key, copiaz-o și lipește-o aici. Apoi primești răspunsuri scrise, cu surse. Rămâne doar pe acest dispozitiv.") },
@@ -1263,6 +1268,7 @@ document.addEventListener("click", async (e) => {
   const tb = t.closest("[data-tour]");
   if (tb) { startTour(tb.dataset.tour); return; }
   if (t.closest("[data-gift]")) { showGift(); return; }
+  if (t.closest("[data-alertguide]")) { modal(alertGuide()); return; }
   if (t.closest("[data-tutvid]")) { playTut(t.closest("[data-tutvid]").dataset.tutvid); return; }
   if (t.closest("[data-seek]") && !TOUR) { tutSeek(+t.closest("[data-seek]").dataset.seek); return; }
   if (t.closest("#tutBtn") && !TOUR) { modal(`<h2>${L("🎓 Tutorials", "🎓 Tutoriale")}</h2><p class="muted">${L("Pick a guided tour of the app or watch a tutorial video.", "Alege un tur ghidat al aplicației sau privește un video tutorial.")}</p>${learnBtns(false)}`); return; }
