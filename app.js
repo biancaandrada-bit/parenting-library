@@ -1112,7 +1112,7 @@ const TOUR_STEPS = [
     x: L("The tutorial videos play right here. Tap a time stamp under the video to jump straight to the part you need.",
       "Videoclipurile tutorial pornesc chiar aici. Atinge un moment de sub video ca să sari direct la partea care te interesează.") },
   { q: 1, r: "#/settings", s: "#alertsBox", t: L("🔔 Notifications", "🔔 Notificări"),
-    x: L("Choose library updates, the daily fun fact or a friendly reminder every 14 days. Save, then allow notifications.", "Alege actualizări, curiozitatea zilei sau un memento la 14 zile. Salvează, apoi permite notificările.") },
+    x: L("Choose new videos, new features, the daily fun fact or a friendly reminder every 14 days. Save, then allow notifications.", "Alege clipuri noi, funcții noi, curiozitatea zilei sau un memento la 14 zile. Salvează, apoi permite notificările.") },
   { q: 1, r: "#/settings", s: () => $("#keyIn")?.closest(".box"), t: L("✨ AI answers (optional)", "✨ Răspunsuri AI (opțional)"),
     x: () => L("Get a free Google Gemini key at " + keyLink() + ", tap Create API key, copy it and paste it here. Then you get written answers with sources. It stays only on this device.",
       "Ia o cheie Google Gemini gratuită de pe " + keyLink() + ", apasă Create API key, copiaz-o și lipește-o aici. Apoi primești răspunsuri scrise, cu surse. Rămâne doar pe acest dispozitiv.") },
