@@ -30,7 +30,10 @@ async function notify({daily, lang, reminder, count, since}) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(since)) path = "./#/browse?new=" + since;
   }
   return self.registration.showNotification(ro ? "Biblioteca Părinților" : "Parenting Library", {
-    body, tag: daily ? "daily" : reminder ? "reminder" : "updates", icon: "./img/icon-192.png", data: {path}
+    body, tag: daily ? "daily" : reminder ? "reminder" : "updates",
+    icon: new URL("img/icon-192.png", self.registration.scope).href,
+    badge: new URL("img/badge-96.png", self.registration.scope).href,
+    data: {path}
   });
 }
 self.addEventListener("notificationclick", event => {
