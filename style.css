@@ -385,6 +385,20 @@ details.learn > summary { cursor: pointer; font-size: 16px; }
 .factm h2 { margin: 4px 0 6px; }
 .factm p { font-size: 16px; line-height: 1.45; margin: 0 0 14px; }
 .factm .btn { margin: 4px; }
+.pl .cc { right: 50%; transform: translateX(50%); background: #111c; border: 1px solid #fff9; }
+.pl .cc[aria-pressed="false"] { text-decoration: line-through; }
+.vid::cue { color: white; background: rgba(0,0,0,.82); }
+@media (max-width: 410px) {
+  .jump { grid-auto-columns: minmax(0,1fr); }
+  .jump .chip { white-space: normal; letter-spacing: normal; }
+  .toprow .brand { white-space: nowrap; font-size: clamp(12px, 4vw, 16px); }
+  .toprow .topbtn span { display: none; }
+  .toprow .topbtn { padding-inline: 6px; }
+  .toprow .langbtn span { padding-inline: 5px; }
+}
+@media (max-width: 899px) and (orientation: portrait) {
+  .pl:has(.cc) video.vid { max-height: clamp(260px, calc(100svh - var(--toph, 96px) - 230px - env(safe-area-inset-bottom)), 72vh); }
+}
 .pscene { width: 130px; margin: -8px auto 0; }
 .pscene .pb, .pscene .pk { animation: pout .12s linear .95s both; }
 .pscene .pk { animation: pblinkpop .95s step-end both; }

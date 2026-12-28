@@ -1,0 +1,10 @@
+{
+  "name":"Parenting Library",
+  "short_name":"Parenting",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "theme_color":"#f7efe8",
+  "background_color":"#f7efe8",
+  "icons":[{"src":"img/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"img/icon-512.png","sizes":"512x512","type":"image/png"}]
+}

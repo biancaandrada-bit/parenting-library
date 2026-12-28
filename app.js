@@ -549,12 +549,32 @@ function pandaState() {
   }
   ["panda-sign-" + PL(), "pf-body", "pf-blink", "pf-board-" + PL()].forEach(n => { new Image().src = "img/" + n + ".webp"; });
 }
-async function showFact() {
+function factKey(f) {
+  let h = 0;
+  for (const c of f.en) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
+  return `${f.id}-${h.toString(36)}`;
+}
+async function shareLink(button) {
+  const url = new URL(location.pathname, location.origin);
+  url.hash = button.dataset.share;
+  const text = button.dataset.text;
+  try {
+    if (navigator.share) return await navigator.share({ text, url: url.href });
+    await navigator.clipboard.writeText(`${text}\n${url.href}`);
+    button.textContent = L("Link copied", "Link copiat");
+  } catch (e) {
+    if (e.name !== "AbortError") prompt(L("Copy link", "Copiază linkul"), url.href);
+  }
+}
+async function showFact(key) {
   if (!FACTS) FACTS = await getJSON("data/facts.json?v=" + todayN(), []);
   if (!FACTS.length) return;
-  const f = FACTS[((todayN() * 7919) % FACTS.length)], it = BY_ID[f.id];
+  const f = key ? FACTS.find(x => factKey(x) === key) : FACTS[(todayN() * 7919) % FACTS.length];
+  if (!f) return;
+  const it = BY_ID[f.id];
   modal(`<div class="factm">${PANDA_SIGN()}<h2>${L("Did you know?", "Știai că…?")}</h2><p>${esc((x => x[0].toUpperCase() + x.slice(1))(LANG === "ro" ? f.ro : f.en))}</p>
     ${it ? `<a class="btn ghost sm" href="#/item/${encodeURIComponent(f.id)}" data-modalclose>${L("▶ Watch the video", "▶ Vezi videoclipul")} · ${at(it)}</a>` : ""}
+    <button class="btn ghost sm" data-share="/fact/${esc(factKey(f))}" data-text="${esc(L("Did you know? ", "Știai că… ") + f[LANG])}">${L("Share", "Trimite")}</button>
 </div>`, "factcard");
 }
 function home() {
@@ -724,6 +744,35 @@ const PLAT = { tiktok: "TikTok", instagram: "Instagram", facebook: "Facebook" };
 const profileUrl = (a, p) => (p === "tiktok" ? `https://www.tiktok.com/@${encodeURIComponent(a)}` : p === "facebook" ? `https://www.facebook.com/search/top?q=${encodeURIComponent(a)}` : `https://www.instagram.com/${encodeURIComponent(a)}/`);
 const followBtn = (a, p) => `<a class="btn follow" href="${profileUrl(a, p)}" target="_blank" rel="noopener">${L("➕ Follow on", "➕ Urmărește pe")} ${PLAT[p] || "Instagram"}</a>`;
 
+let captionIndex;
+async function addCaptions(id, video) {
+  if (!video) return;
+  captionIndex ||= getJSON("data/cc/index.json", {});
+  const file = (await captionIndex)[id]?.[LANG];
+  if (!file || !video.isConnected) return;
+  const track = document.createElement("track");
+  track.kind = "subtitles";
+  track.srclang = LANG;
+  track.label = L("English (AI)", "Română (AI)");
+  track.src = "data/cc/" + encodeURIComponent(file);
+  const button = document.createElement("button");
+  button.className = "spd cc";
+  button.textContent = "CC · " + LANG.toUpperCase();
+  button.setAttribute("aria-label", L("Automatic subtitles", "Subtitrări automate"));
+  const sync = () => button.setAttribute("aria-pressed", track.track.mode === "showing");
+  button.onclick = () => {
+    const on = track.track.mode !== "showing";
+    track.track.mode = on ? "showing" : "disabled";
+    setPref("captions", on);
+    sync();
+  };
+  track.onerror = () => button.remove();
+  video.append(track);
+  video.after(button);
+  video.textTracks.addEventListener("change", sync);
+  track.track.mode = prefs().captions === false ? "disabled" : "showing";
+  sync();
+}
 function item(id) {
   const it = BY_ID[id];
   if (!it) return `<div class="empty">${L("Not found.", "Nu a fost găsit.")}</div>`;
@@ -735,6 +784,7 @@ function item(id) {
     .filter((x) => x[0] >= 3).sort((a, b) => b[0] - a[0]).slice(0, 5).map((x) => x[1]);
   AFTER.push(() => {
     setSpeed();
+    addCaptions(id, $("video.vid"));
     const car = $(".car"), dots = $(".cardots");
     if (car && dots) car.addEventListener("scroll", () => { dots.textContent = `${Math.round(car.scrollLeft / car.clientWidth) + 1} / ${car.children.length} · ${L("swipe", "glisează")} ⟷`; }, { passive: true });
     if (!prefs().autoplay || it.sensitive) return;
@@ -750,6 +800,7 @@ function item(id) {
     <h1>${esc(it.title)}</h1>
     <div class="muted creator">${avatar(it.author, it.platform) ? `<img class="av" src="${esc(avatar(it.author, it.platform))}" alt="">` : ""}<a href="#/browse?author=${encodeURIComponent(it.author)}">${at(it)}</a>${it.credentials ? ` · ${esc(it.credentials)}` : ""}</div>
     <div class="row" style="margin-top:8px"><button class="btn ghost" id="fav">${favs.includes(id) ? L("❤️ Saved", "❤️ Salvat") : L("🤍 Save", "🤍 Salvează")}</button>
+      <button class="btn ghost" data-share="/item/${encodeURIComponent(id)}" data-text="${esc(it.title)}">${L("Share", "Trimite")}</button>
       ${followBtn(it.author, it.platform)}
       <a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">${L("Source", "Sursa")}: ${PLAT[it.platform] || "Instagram"} ↗</a></div>
     ${it.sensitive ? `<div class="box sens">⚠️ <b>${L("Sensitive subject", "Subiect sensibil")}:</b> ${esc(it.sensitive)}</div>` : ""}
@@ -865,6 +916,7 @@ function settings() {
     : local ? L("✅ Using the key from this computer's local config file (only on this PC).", "✅ Se folosește cheia din fișierul de configurare al acestui calculator (doar pe acest PC).")
     : L("⚪ No key yet.", "⚪ Nicio cheie încă.");
   return `<h1>${L("More", "Mai mult")}</h1>
+    ${alertsPanel()}
     <details class="box learn" id="learnBox"><summary><b>${L("🎓 Help & tutorials", "🎓 Ajutor și tutoriale")}</b></summary>${learnBtns()}</details>
     <div class="box"><h3 style="margin-top:0">🌍 ${L("Language", "Limba")}</h3>
       <div class="langpick"><button class="btn ${LANG === "en" ? "on" : "ghost"}" data-lang="en">🇬🇧 English</button><button class="btn ${LANG === "ro" ? "on" : "ghost"}" data-lang="ro">🇷🇴 Română</button></div>
@@ -1006,6 +1058,7 @@ const GIFT_TEXT = {
   ov.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 }
 function maybeWelcome() {
+  if (/^#\/(fact|item)\//.test(location.hash)) return;
   if (/[?&]gift\b/.test(location.search)) return showGift();
   if (store.get("tourSeen") || location.href.includes("notour") || TOUR) return;
   modal(`<h2>${L("👋 New here? Want a quick tour?", "👋 Ești nouă aici? Vrei un tur rapid?")}</h2>
@@ -1232,6 +1285,8 @@ document.addEventListener("click", async (e) => {
   if (jb) { const d = document.getElementById(jb.dataset.jump); if (d) { if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
   if (t.closest("[data-spd]")) { SPEED = SPEED === 1 ? 1.5 : SPEED === 1.5 ? 2 : 1; setSpeed(); return; }
   if (t.closest("#reveal")) { const g = t.closest(".sensgate"); g.classList.remove("sensgate"); t.closest("#reveal").remove(); return; }
+  const share = t.closest("[data-share]");
+  if (share) { shareLink(share); return; }
   const lb = t.closest("[data-lang],#langBtn");
   if (lb) { const v = lb.dataset.lang || (LANG === "ro" ? "en" : "ro"); if (v !== LANG) { setPref("lang", v); location.reload(); } return; }
   if (t.id === "back") { NAV > 0 ? history.back() : (location.hash = "#/browse"); return; }
@@ -1422,6 +1477,11 @@ function route(keepScroll) {
   view.innerHTML = (root ? "" : `<div class="backbar"><button class="back" id="back">${L("← Back", "← Înapoi")}</button></div>`) + reminder + html + helpBar;
   scrollTo(0, keepScroll === true ? y : tab !== "item" && SCROLL[location.hash] ? SCROLL[location.hash] : 0);
   AFTER.forEach((f) => f());
+  if (tab === "fact") {
+    history.replaceState(null, "", location.pathname + "#/");
+    if (!parts[1]) { store.set("factDay", todayN()); pandaState(); }
+    showFact(parts[1]);
+  }
   addScrollDots();
   track("page_" + tab, params.get("q") ? { search: params.get("q") } : tab === "item" ? { video: decodeURIComponent(parts[1] || "") } : null);
   if (params.get("q")) track("search");
@@ -1438,6 +1498,7 @@ $("#searchForm").addEventListener("submit", (e) => {
   $("#q").blur();
 });
 function shellText() {
+  $("#tutBtn").setAttribute("aria-label", L("Tutorials", "Tutoriale"));
   document.documentElement.lang = LANG;
   $("#langBtn").innerHTML = `<span class="${LANG === "en" ? "on" : ""}">EN</span><span class="${LANG === "ro" ? "on" : ""}">RO</span>`;
   $("#langBtn").setAttribute("aria-label", LANG === "ro" ? "Switch to English" : "Schimbă în română");

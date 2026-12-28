@@ -25,6 +25,11 @@
 "ro": "creierul copiilor își dezvoltă funcțiile executive până la vârsta de 25 de ani."
 },
 {
+"id": "ig_C-HriP8IoSH",
+"en": "shaving a baby's head does not make hair grow thicker or denser, because hair thickness and density are genetic and determined beneath the skin.",
+"ro": "rasul pe cap al unui bebeluș nu îi face părul să crească mai des sau mai gros, deoarece grosimea și densitatea părului sunt determinate genetic, sub piele."
+},
+{
 "id": "ig_C-TqUnUgGes",
 "en": "small problems to adults can feel like very big challenges to a toddler's developing brain.",
 "ro": "problemele mici pentru adulți pot părea provocări uriașe pentru creierul în dezvoltare al unui copil mic."
@@ -33,6 +38,21 @@
 "id": "ig_C-XyKW-pPbx",
 "en": "babies are not born with cavity-causing bacteria; these are typically passed on through the saliva of caregivers.",
 "ro": "bebelușii nu se nasc cu bacterii care provoacă carii; acestea sunt transmise, de regulă, prin saliva persoanelor care îi îngrijesc."
+},
+{
+"id": "ig_C-kf74-pq4Z",
+"en": "the uterus shrinks about 1 cm per day after birth and takes about 6 to 8 weeks to return to a non-pregnant state.",
+"ro": "uterul se micșorează cu aproximativ 1 cm pe zi după naștere și are nevoie de 6 până la 8 săptămâni pentru a reveni la starea dinaintea sarcinii."
+},
+{
+"id": "ig_C-kf74-pq4Z",
+"en": "a uterus that has had a pregnancy never fully returns to its original pre-pregnancy size.",
+"ro": "un uter care a purtat o sarcină nu revine niciodată complet la dimensiunea sa inițială dinaintea sarcinii."
+},
+{
+"id": "ig_C23thcxruPA",
+"en": "giving an eldest child too much responsibility for managing their siblings can lead to codependent relationships in adulthood.",
+"ro": "oferirea unei responsabilități prea mari primului născut în gestionarea fraților poate duce la relații codependente la vârsta adultă."
 },
 {
 "id": "ig_C24vAxJLoDe",
@@ -45,6 +65,16 @@
 "ro": "creierul copiilor începe să dezvolte capacitatea de autoreglare independentă în jurul vârstei de 7 ani, așa că cei mici au nevoie de ajutorul adulților pentru a-și gestiona emoțiile puternice."
 },
 {
+"id": "ig_C2m2BgiI01-",
+"en": "a teenager's pushback against family rules is driven by a biological instinct to prepare for independence, not just intentional defiance.",
+"ro": "împotrivirea adolescenților față de regulile familiei este determinată de un instinct biologic de a se pregăti pentru independență, nu doar de sfidare intenționată."
+},
+{
+"id": "ig_C4GLrc8BDRE",
+"en": "giving plain water to babies under six months can dangerously dilute their blood sodium levels and lead to water intoxication.",
+"ro": "oferirea de apă simplă bebelușilor sub șase luni le poate dilua periculos nivelul de sodiu din sânge, ducând la intoxicație cu apă."
+},
+{
 "id": "ig_C5VQHfBI_ri",
 "en": "one or two blistering sunburns in childhood are linked to roughly double the lifetime risk of melanoma.",
 "ro": "una sau două arsuri solare cu vezicule în copilărie sunt asociate cu dublarea riscului de melanom pe parcursul vieții."
@@ -55,9 +85,24 @@
 "ro": "spălarea excesivă a pielii copilului cu săpun o poate usca și poate crește riscul de eczemă."
 },
 {
+"id": "ig_C6WrPLLoOEj",
+"en": "undercooked meat and unwashed vegetables pose a higher risk of toxoplasmosis during pregnancy than cats do.",
+"ro": "carnea insuficient preparată termic și legumele nespălate prezintă un risc mai mare de toxoplasmoză în timpul sarcinii decât pisicile."
+},
+{
+"id": "ig_C6WrPLLoOEj",
+"en": "cats purr not only when they are happy, but also when they are stressed or in pain.",
+"ro": "pisicile nu torc doar atunci când sunt fericite, ci și când sunt stresate sau au dureri."
+},
+{
 "id": "ig_C6im8JRL9nt",
 "en": "children who are taught to keep secrets from their parents are more vulnerable to manipulation by others.",
 "ro": "copiii care sunt învățați să păstreze secrete față de părinți sunt mai vulnerabili în fața manipulării din partea altora."
+},
+{
+"id": "ig_C6uuIwpLtpH",
+"en": "when children start preschool, their immune system typically takes about six months to adjust, during which frequent illnesses are common.",
+"ro": "când copiii încep grădinița, sistemul lor imunitar are nevoie de aproximativ șase luni pentru a se adapta, timp în care îmbolnăvirile frecvente sunt obișnuite."
 },
 {
 "id": "ig_C7iOdrUxJCn",
@@ -75,6 +120,36 @@
 "ro": "anxietatea de separare este un semn normal al dezvoltării neurologice care apare adesea în jurul vârstei de 6-9 luni."
 },
 {
+"id": "ig_C8aH1fqvvE2",
+"en": "around age 11, girls often shift their body language to take up less space, such as pulling sleeves over their hands or playing with jewelry.",
+"ro": "în jurul vârstei de 11 ani, fetele își schimbă adesea limbajul corpului pentru a ocupa mai puțin spațiu, cum ar fi prin tragerea mânecilor peste mâini."
+},
+{
+"id": "ig_C8g4Ck3ofr8",
+"en": "toddlers as young as 15 months can notice negative tone and tension between adults and adjust their behavior to be more cautious.",
+"ro": "copiii mici de doar 15 luni pot observa tonul negativ și tensiunea dintre adulți, devenind mai precauți în comportamentul lor."
+},
+{
+"id": "ig_C9mriNIIQFo",
+"en": "you can ovulate before your first period after giving birth, which means fertility can return soon after childbirth.",
+"ro": "ovulația poate avea loc înainte de prima menstruație de după naștere, ceea ce înseamnă că fertilitatea poate reveni curând."
+},
+{
+"id": "ig_C_6P7P9xIGj",
+"en": "toddlers lack the brain maturity to calm themselves down on their own, relying on co-regulation with a calm caregiver to build self-regulation.",
+"ro": "copiii mici nu au maturitatea cerebrală necesară pentru a se calma singuri, depinzând de coreglarea cu un părinte calm pentru a-și dezvolta autoreglarea."
+},
+{
+"id": "ig_C_NvI36R-uY",
+"en": "postpartum hair shedding typically starts around three months after birth and usually resolves within six to nine months.",
+"ro": "căderea părului după naștere începe de obicei la aproximativ trei luni și se rezolvă în mod normal în șase până la nouă luni."
+},
+{
+"id": "ig_CzMF2YpLnJf",
+"en": "younger children attempt harder tasks when imitating older peers, while older kids solidify their own understanding by teaching younger ones.",
+"ro": "copiii mai mici încearcă sarcini mai dificile când îi imită pe cei mai mari, iar copiii mai mari își fixează cunoștințele predându-le celor mici."
+},
+{
 "id": "ig_CzUqgClx_9I",
 "en": "hitting, biting, or pushing is very common around age 2 because children express their emotions through their bodies when they lack the words to do so.",
 "ro": "lovirea, mușcătura sau împinsul sunt foarte frecvente în jurul vârstei de 2 ani, deoarece copiii își exprimă emoțiile prin corp atunci când nu au cuvintele necesare."
@@ -85,14 +160,69 @@
 "ro": "cercetările sugerează că micuții sub 3 ani procesează adesea propozițiile negative ca fiind afirmative, ceea ce le face dificilă înțelegerea cuvintelor „nu” sau „nu face”."
 },
 {
+"id": "ig_DCMyCK7SdKo",
+"en": "learning sign language alongside spoken language may benefit a baby's cognitive development and future vocabulary.",
+"ro": "învățarea limbajului semnelor alături de cel vorbit poate sprijini dezvoltarea cognitivă și vocabularul viitor al bebelușului."
+},
+{
+"id": "ig_DDhWgwZpjs3",
+"en": "you can ovulate before your first postpartum period, so the absence of periods does not guarantee that you are not fertile.",
+"ro": "ovulația poate apărea înainte de prima menstruație postpartum, astfel că absența menstruației nu garantează că nu ești fertilă."
+},
+{
+"id": "ig_DE6N5AgvzN5",
+"en": "up to 90% of parents do not know how to talk about grief with their children.",
+"ro": "până la 90% dintre părinți nu știu cum să vorbească despre doliu cu copiii lor."
+},
+{
+"id": "ig_DEfWYSYvJAU",
+"en": "chewing gum after a C-section mimics eating and stimulates the digestive system to start working again.",
+"ro": "guma de mestecat consumată după o operație de cezariană imită mâncatul și stimulează sistemul digestiv să își reia funcționarea."
+},
+{
+"id": "ig_DFHKF2Uxjz-",
+"en": "lowering a sleeping baby head-first can trigger the startle (Moro) reflex and wake them.",
+"ro": "coborârea unui bebeluș adormit mai întâi cu capul poate declanșa reflexul Moro și îl poate trezi."
+},
+{
+"id": "ig_DFQPoZEovjc",
+"en": "coning or doming along the midline during exercise in pregnancy is a sign of strain on the linea alba.",
+"ro": "apariția unei umflături de-a lungul liniei albe în timpul exercițiilor din sarcină este un semn de solicitare a acesteia."
+},
+{
+"id": "ig_DG0tcC9hA4y",
+"en": "during their first three months, babies attach to any adult providing care, before developing preferential attachment around three to four months.",
+"ro": "în primele trei luni, bebelușii se atașează de orice adult care le oferă îngrijire, înainte de a dezvolta o atașare preferențială în jurul vârstei de trei-patru luni."
+},
+{
+"id": "ig_DH7ybbSoK99",
+"en": "up to 96% of mothers face medical issues in the first three months after birth, but only 40% get a specialist check-up.",
+"ro": "până la 96% dintre mame se confruntă cu probleme medicale în primele trei luni după naștere, dar numai 40% ajung la un consult de specialitate."
+},
+{
 "id": "ig_DHE1BkCShCG",
 "en": "babies often need to hear a word around 1,000 times before they are able to say it themselves.",
 "ro": "bebelușii au nevoie adesea să audă un cuvânt de aproximativ 1.000 de ori înainte de a fi capabili să îl rostească."
 },
 {
+"id": "ig_DHtl0Kbps-P",
+"en": "babies usually develop object and person permanence between 9 and 11 months of age.",
+"ro": "bebelușii dezvoltă de obicei permanența obiectului și a persoanei între 9 și 11 luni."
+},
+{
 "id": "ig_DIQ21tOITsN",
 "en": "the probability that privately stored cord-blood stem cells are used for the child themselves is approximately 0.04%.",
 "ro": "probabilitatea ca celulele stem din sângele ombilical stocate în bănci private să fie folosite chiar de către copil este de aproximativ 0,04%."
+},
+{
+"id": "ig_DIXDoEnOZz-",
+"en": "when toddlers throw food, they are often exploring gravity and cause and effect rather than just misbehaving.",
+"ro": "atunci când copiii mici aruncă mâncarea, ei explorează adesea gravitația și relația cauză-efect, nu doar se comportă urât."
+},
+{
+"id": "ig_DJE7DUVMQbj",
+"en": "children often release built-up emotional tension at home with their mother because they feel safe and know her love is unconditional.",
+"ro": "copiii își eliberează adesea tensiunea emoțională acumulată acasă, cu mama lor, deoarece se simt în siguranță și știu că iubirea ei este necondiționată."
 },
 {
 "id": "ig_DJopDl4A6Zm",
@@ -103,6 +233,31 @@
 "id": "ig_DLzvjPbIELT",
 "en": "babies do not need to wear hats indoors or in warm weather, as it can lead to overheating.",
 "ro": "bebelușii nu au nevoie de căciulă în casă sau pe vreme caldă, deoarece aceasta poate duce la supraîncălzire."
+},
+{
+"id": "ig_DM9ATOopgRo",
+"en": "mothers experience a major hormone drop after giving birth, which can trigger crying spells and night sweats.",
+"ro": "mamele trec printr-o scădere hormonală bruscă după naștere, ceea ce poate provoca episoade de plâns și transpirații nocturne."
+},
+{
+"id": "ig_DNsfHzPWIsg",
+"en": "sleeping on your back in the third trimester of pregnancy compresses the vena cava, which can cause low blood pressure and reduced blood flow to the placenta.",
+"ro": "dormitul pe spate în al treilea trimestru de sarcină comprimă vena cavă, ceea ce poate cauza tensiune scăzută și reducerea fluxului sanguin către placentă."
+},
+{
+"id": "ig_DUrdUcHkc-6",
+"en": "around eight months of age, babies naturally start expressing frustration physically, such as by arching their back or throwing their head back.",
+"ro": "în jurul vârstei de opt luni, bebelușii încep să își exprime frustrarea prin reacții fizice, cum ar fi arcuirea spatelui sau aruncarea capului pe spate."
+},
+{
+"id": "ig_DWkCS42Egbp",
+"en": "embedding a picture directly inside a letter's shape helps children associate the letter with its sound faster than placing the picture next to it.",
+"ro": "integrarea unei imagini direct în forma unei litere îi ajută pe copii să asocieze mai rapid litera cu sunetul ei decât plasarea imaginii alături de literă."
+},
+{
+"id": "ig_DWwg5P9CuKt",
+"en": "pregnancy reshapes a woman's immune system rather than simply weakening it, which is why some autoimmune conditions can actually improve.",
+"ro": "sarcina reconfigurează sistemul imunitar al femeii, nu doar îl slăbește, motiv pentru care unele afecțiuni autoimune se pot chiar ameliora."
 },
 {
 "id": "ig_DXsmDYZDq8E",
@@ -140,9 +295,39 @@
 "ro": "folosirea creioanelor scurte și rupte îi forțează pe copii să folosească o priză cu trei degete în loc să apuce creionul cu toată palma."
 },
 {
+"id": "ig_DZ2YgK_htsr",
+"en": "colostrum production can begin during the second or third trimester of pregnancy.",
+"ro": "producția de colostru poate începe încă din al doilea sau al treilea trimestru de sarcină."
+},
+{
+"id": "ig_DZ2YgK_htsr",
+"en": "nipples and areolas commonly darken and enlarge during pregnancy.",
+"ro": "mameloanele și areolele se măresc și se închid la culoare în mod frecvent în timpul sarcinii."
+},
+{
+"id": "ig_DZkQPUNJ8F9",
+"en": "severe emotional deprivation in infants was linked in research studies to a loss of curiosity, developmental delays, and shutdown.",
+"ro": "deprivarea emoțională severă la bebeluși a fost asociată în studii de cercetare cu pierderea curiozității, întârzieri în dezvoltare și blocaj emoțional."
+},
+{
+"id": "ig_DZsKt1YN-i8",
+"en": "toddlers do not resist sharing out of selfishness, but because they understand the concept of ownership before they understand time.",
+"ro": "copiii mici nu refuză să împartă din egoism, ci pentru că înțeleg conceptul de proprietate înainte de a înțelege noțiunea de timp."
+},
+{
 "id": "ig_DaQ9ROISD34",
 "en": "cumulative sun exposure, not just sunburns, increases the lifetime risk of skin cancer.",
 "ro": "expunerea cumulativă la soare, nu doar arsurile solare, crește riscul de cancer de piele pe parcursul vieții."
+},
+{
+"id": "ig_DaRAR7foWrW",
+"en": "it is normal for mature breast milk not to come in for the first 3 to 5 days, as colostrum is what a newborn needs at first.",
+"ro": "este normal ca laptele matern matur să apară abia după 3 până la 5 zile, colostrul fiind tot ce are nevoie un nou-născut la început."
+},
+{
+"id": "ig_DaRAR7foWrW",
+"en": "newborns can lose up to 7 to 10% of their birth weight in their first days and typically regain it by around 2 weeks of age.",
+"ro": "nou-născuții pot pierde până la 7-10% din greutatea de la naștere în primele zile și o recuperează de obicei în jurul vârstei de 2 săptămâni."
 },
 {
 "id": "ig_Dadbh4IimBp",
@@ -175,6 +360,11 @@
 "ro": "temperamentul este prezent de la naștere, unii copii simțind emoțiile mai intens și având nevoie de mai mult timp pentru a se calma."
 },
 {
+"id": "ig_Dd4ShXvvOSL",
+"en": "young boys can absorb gender stereotypes from peers and media as early as four years old.",
+"ro": "băieții mici pot absorbi stereotipuri de gen de la cei de vârsta lor și din media încă de la vârsta de patru ani."
+},
+{
 "id": "ig_Dd6qSr4Je5J",
 "en": "lowering a baby into the crib head-first can trigger the moro reflex, which is a natural startle response that may wake them up.",
 "ro": "așezarea bebelușului în pătuț cu capul înainte poate declanșa reflexul moro, o reacție naturală de tresărire care îi poate trezi."
@@ -185,6 +375,21 @@
 "ro": "laptele care stagnează pe dinții bebelușului peste noapte din cauza biberonului poate cauza demineralizare și carii."
 },
 {
+"id": "ig_DdJgsPQRyhO",
+"en": "children who receive emotion coaching tend to show better emotional regulation, social skills, and academic achievement.",
+"ro": "copiii care beneficiază de îndrumare emoțională tind să aibă o mai bună autoreglare emoțională, abilități sociale superioare și rezultate școlare mai bune."
+},
+{
+"id": "ig_DdikPZGgHxS",
+"en": "research on classroom social dynamics shows that about 60% of children are liked by some peers and not by others, while only 11% are universally popular.",
+"ro": "studiile privind dinamica socială din clase arată că aproximativ 60% dintre copii sunt plăcuți de unii colegi și nedoriți de alții, iar doar 11% sunt foarte populari."
+},
+{
+"id": "ig_DduJFTHxa17",
+"en": "reading to children from an early age is linked to a better emotional bond and stronger thinking, social, and language skills.",
+"ro": "cititul oferit copiilor de la o vârstă fragedă este asociat cu o legătură emoțională mai bună și cu abilități cognitive, sociale și de limbaj mai dezvoltate."
+},
+{
 "id": "ig_DepID0IO6q9",
 "en": "prenatal exercise is linked to a reduced risk of childhood obesity and improved insulin sensitivity in the child.",
 "ro": "exercițiile fizice din timpul sarcinii sunt asociate cu un risc redus de obezitate infantilă și cu o sensibilitate mai bună la insulină la copil."
@@ -193,6 +398,16 @@
 "id": "ig_DgLoJQWKRr4",
 "en": "children are born with different temperaments, ranging from hardy 'dandelions' to highly sensitive 'orchids'.",
 "ro": "copiii se nasc cu temperamente diferite, variind de la „păpădii” rezistente la „orhidee” extrem de sensibile."
+},
+{
+"id": "tt_7211221497459920133",
+"en": "placing a baby with their feet touching the bottom of the crib stops them wriggling under blankets, reducing the risk of overheating.",
+"ro": "așezarea bebelușului cu picioarele la capătul inferior al pătuțului îl împiedică să alunece sub pătură, reducând riscul de supraîncălzire."
+},
+{
+"id": "tt_7212659375658372358",
+"en": "about 14% of autistic learners show hyperlexia, which is having reading and language skills well above what is expected for their age.",
+"ro": "aproape 14% dintre elevii cu autism prezintă hiperlexie, adică au abilități de citire și de limbaj peste cele așteptate pentru vârsta lor."
 },
 {
 "id": "tt_7230970917248158982",
@@ -208,6 +423,11 @@
 "id": "tt_7296901576826883371",
 "en": "swaddling should be stopped once a baby shows signs of rolling over.",
 "ro": "înfășatul bebelușului trebuie oprit imediat ce acesta dă semne că se poate întoarce de pe o parte pe alta."
+},
+{
+"id": "tt_7330002241077955886",
+"en": "unusually early motor milestones, like sitting up very early, can sometimes indicate hypertonia (abnormally high muscle tone) rather than advanced development.",
+"ro": "atingerea neobișnuit de timpurie a etapelor motorii, cum ar fi statul în șezut, poate indica hipertonie (tonus muscular crescut) și nu o dezvoltare avansată."
 },
 {
 "id": "tt_7337712559681752326",
@@ -250,9 +470,44 @@
 "ro": "bontul ombilical cade de obicei de la sine în 7-14 zile de la naștere."
 },
 {
+"id": "tt_7415637190840962346",
+"en": "a brain scan study found that grey matter volume decreases by about 4% during pregnancy and does not return to baseline even two years postpartum.",
+"ro": "un studiu bazat pe imagistică cerebrală a arătat că volumul de materie cenușie scade cu aproximativ 4% în timpul sarcinii și nu revine la nivelul inițial nici la doi ani după naștere."
+},
+{
+"id": "tt_7415637190840962346",
+"en": "while grey matter volume decreases during pregnancy, white matter, which connects different brain regions, actually increases.",
+"ro": "în timp ce materia cenușie scade în timpul sarcinii, materia albă, care conectează diferitele regiuni ale creierului, își mărește volumul."
+},
+{
+"id": "tt_7431638598987861266",
+"en": "newborns' immune systems are not fully developed, making them particularly vulnerable to infections.",
+"ro": "sistemul imunitar al nou-născuților nu este complet dezvoltat, ceea ce îi face deosebit de vulnerabili la infecții."
+},
+{
+"id": "tt_7432844023678635294",
+"en": "the epidural needle does not enter the spinal cord, and only a thin plastic catheter remains in the epidural space to deliver medication.",
+"ro": "acul pentru epidurală nu pătrunde în măduva spinării, ci doar un cateter subțire din plastic rămâne în spațiul epidural pentru administrarea medicației."
+},
+{
 "id": "tt_7433080859650968854",
 "en": "postpartum hair loss typically peaks around three months after birth, before new hair growth begins.",
 "ro": "căderea părului după naștere atinge de obicei punctul maxim în jurul vârstei de trei luni, înainte de a începe regenerarea firelor noi."
+},
+{
+"id": "tt_7437992050286447904",
+"en": "colostrum gets its yellow or orange color from carotene, which is completely normal.",
+"ro": "colostrul își primește culoarea galbenă sau portocalie de la caroten, acest lucru fiind complet normal."
+},
+{
+"id": "tt_7437992050286447904",
+"en": "a newborn baby's stomach capacity on day one is only about 5 to 7 ml, which is roughly the size of a cherry.",
+"ro": "capacitatea stomacului unui nou-născut în prima zi este de doar 5-7 ml, adică aproximativ cât o cireșă."
+},
+{
+"id": "tt_7442503040843762987",
+"en": "boys and girls have a similar neural capacity to experience emotions, as emotional suppression in boys is primarily social rather than biological.",
+"ro": "băieții și fetele au o capacitate neuronală similară de a trăi emoții, deoarece reprimarea emoțională la băieți este în principal socială, nu biologică."
 },
 {
 "id": "tt_7443127740666105131",
@@ -280,9 +535,34 @@
 "ro": "este normal ca micuții bilingvi să își afirme independența refuzând să vorbească o anumită limbă."
 },
 {
+"id": "tt_7450591900387511574",
+"en": "children can sense tension between their parents even when arguments take place out of earshot.",
+"ro": "copiii pot simți tensiunea dintre părinți chiar și atunci când certurile au loc fără să fie auzite."
+},
+{
 "id": "tt_7456888049989979438",
 "en": "defiance in toddlers is often a sign of a developing drive for autonomy, which typically emerges between the ages of 2 and 4.",
 "ro": "sfidarea la copii mici este adesea un semn al dezvoltării dorinței de autonomie, care apare de obicei între 2 și 4 ani."
+},
+{
+"id": "tt_7462444532043484462",
+"en": "a long-term study found that preschool personality traits, such as self-reliance or fearfulness, correlated with political views 20 years later.",
+"ro": "un studiu pe termen lung a arătat că trăsăturile de personalitate din preșcolaritate, cum ar fi autonomia sau anxietatea, s-au corelat cu orientarea politică de 20 de ani mai târziu."
+},
+{
+"id": "tt_7465059883180887342",
+"en": "running a fan in a baby's room improves airflow and is associated with up to a 72% lower risk of sudden infant death syndrome.",
+"ro": "folosirea unui ventilator în camera bebelușului îmbunătățește circulația aerului și este asociată cu o reducere de până la 72% a riscului de sindrom al morții subite la sugari."
+},
+{
+"id": "tt_7466562625673989419",
+"en": "a backward-angled face and a weak chin in children can be signs of restricted airway development.",
+"ro": "o față înclinată spre spate și o bărbie puțin pronunțată la copii pot fi semne ale dezvoltării restricționate a căilor respiratorii."
+},
+{
+"id": "tt_7466562625673989419",
+"en": "symptoms of airway restriction in children can include mouth breathing, teeth grinding, irritability, and lack of focus.",
+"ro": "simptomele restricționării căilor respiratorii la copii pot include respirația pe gură, scrâșnitul dinților, iritabilitatea și lipsa de concentrare."
 },
 {
 "id": "tt_7476506484424183070",
@@ -305,6 +585,11 @@
 "ro": "învățarea are loc în cortexul prefrontal, care devine inactiv atunci când copilul este în modul de luptă sau fugă."
 },
 {
+"id": "tt_7491390276838149422",
+"en": "newborns sleep about 16 to 17 hours a day and feed 8 to 12 times every 24 hours.",
+"ro": "nou-născuții dorm în jur de 16-17 ore pe zi și se hrănesc de 8-12 ori în 24 de ore."
+},
+{
 "id": "tt_7491398821004496174",
 "en": "secure attachment requires attunement only about 30% of the time, provided that parents are able to repair mistakes.",
 "ro": "atașamentul securizant necesită acordaj emoțional doar în aproximativ 30% din timp, cu condiția ca părinții să fie capabili să repare greșelile."
@@ -318,6 +603,11 @@
 "id": "tt_7499856986498977070",
 "en": "in 3-year-olds, an immature prefrontal cortex leads to poor impulse control, while an overactive amygdala makes small problems feel catastrophic.",
 "ro": "la copiii de 3 ani, un cortex prefrontal imatur duce la un control slab al impulsurilor, în timp ce o amigdală hiperactivă face ca problemele mici să pară catastrofale."
+},
+{
+"id": "tt_7503950472248610094",
+"en": "babies are born without the bacteria that cause cavities, and pick them up from their caregivers' saliva.",
+"ro": "bebelușii se nasc fără bacteriile care provoacă carii, ci le preiau din saliva persoanelor care îi îngrijesc."
 },
 {
 "id": "tt_7509052731026459926",
@@ -345,6 +635,11 @@
 "ro": "poziția culcat pe spate în timpul nașterii lucrează împotriva gravitației și îngustează deschiderea pelviană."
 },
 {
+"id": "tt_7515104774627331350",
+"en": "in crash simulations, rear-facing car seats resulted in up to four times less force on a child's neck compared to forward-facing seats.",
+"ro": "în simulările de impact, scaunele auto orientate cu spatele la sensul de mers au dus la o forță de până la patru ori mai mică asupra gâtului copilului comparativ cu cele orientate cu fața."
+},
+{
 "id": "tt_7519993177009343766",
 "en": "during the first hour after birth, babies go through nine instinctive stages that help them adapt and make breastfeeding easier.",
 "ro": "în prima oră după naștere, bebelușii trec prin nouă etape instinctive care îi ajută să se adapteze și facilitează alăptarea."
@@ -365,9 +660,34 @@
 "ro": "sinestezia este o afecțiune în care un simț declanșează automat un altul, fiind mai frecventă la copii decât la adulți."
 },
 {
+"id": "tt_7533057896725122334",
+"en": "hedonic adaptation is a natural brain process where things that become familiar or routine stop bringing as much joy over time.",
+"ro": "adaptarea hedonică este un proces natural al creierului prin care lucrurile devenite familiare sau rutină încetează în timp să mai aducă la fel de multă bucurie."
+},
+{
+"id": "tt_7545990366579739935",
+"en": "bright lights and unfamiliar hospital environments during labor can trigger a threat response in the nervous system, negatively affecting cervical dilation.",
+"ro": "lumina puternică și mediile spitalicești necunoscute din timpul travaliului pot declanșa o reacție de amenințare în sistemul nervos, afectând dilatarea colului uterin."
+},
+{
+"id": "tt_7545990366579739935",
+"en": "the World Health Organization recommends a cesarean section rate of around 10 percent.",
+"ro": "Organizația Mondială a Sănătății recomandă ca rata operațiilor de cezariană să fie de aproximativ 10 la sută."
+},
+{
 "id": "tt_7548852736779930902",
 "en": "under gdpr, children's data requires enhanced legal protection, and parents have the right to withdraw consent for its use at any time.",
 "ro": "conform gdpr, datele copiilor necesită o protecție juridică sporită, iar părinții au dreptul de a retrage consimțământul pentru utilizarea acestora în orice moment."
+},
+{
+"id": "tt_7551549007873494286",
+"en": "a fetus's heart rate does not reliably predict the baby's sex.",
+"ro": "ritmul cardiac al unui făt nu este un indicator sigur pentru sexul bebelușului."
+},
+{
+"id": "tt_7554459009080659214",
+"en": "children with high palates can trap food in their mouths more easily.",
+"ro": "copiii cu cerul gurii înalt pot reține mai ușor mâncarea în cavitatea bucală."
 },
 {
 "id": "tt_7561643333416783135",
@@ -375,9 +695,44 @@
 "ro": "colestaza de sarcină se manifestă prin mâncărimi intense la nivelul palmelor sau tălpilor, adesea fără a exista o erupție cutanată vizibilă."
 },
 {
+"id": "tt_7567005282065222926",
+"en": "young children are highly suggestible, and repeated questioning can create false memories.",
+"ro": "copiii mici sunt foarte sugestibili, iar întrebările repetate le pot crea amintiri false."
+},
+{
+"id": "tt_7570104934721408278",
+"en": "uneven leg movement, where one leg opens flat and the other does not, can be an early sign of hip dysplasia in babies.",
+"ro": "mișcarea asimetrică a picioarelor, în care un picior se deschide complet și celălalt nu, poate fi un semn timpuriu de displazie de șold la bebeluși."
+},
+{
+"id": "tt_7584169216832589086",
+"en": "pregnancy alters a woman's immune system rather than just weakening it, and it also brings changes to the brain.",
+"ro": "sarcina modifică sistemul imunitar al femeii, nu doar îl slăbește, și aduce, de asemenea, schimbări la nivelul creierului."
+},
+{
+"id": "tt_7599717969849060638",
+"en": "about 90% of pregnant women do not get enough choline.",
+"ro": "aproape 90% dintre femeile însărcinate nu consumă suficientă colină."
+},
+{
+"id": "tt_7599717969849060638",
+"en": "higher choline intake during pregnancy is linked to faster reaction times and better memory in children.",
+"ro": "un aport mai mare de colină în timpul sarcinii este asociat cu timpi de reacție mai rapizi și o memorie mai bună la copii."
+},
+{
 "id": "tt_7603487374533791006",
 "en": "identical twins share the same DNA, which means that genetic mutations often affect both of them.",
 "ro": "gemenii identici au același ADN, ceea ce înseamnă că mutațiile genetice îi afectează adesea pe amândoi."
+},
+{
+"id": "tt_7607402004872318230",
+"en": "cutting broccoli into small pieces and letting it sit for about 30 minutes before cooking allows sulforaphane to form.",
+"ro": "tăierea broccoliului în bucăți mici și lăsarea lui în repaus timp de aproximativ 30 de minute înainte de gătire permite formarea sulforafanului."
+},
+{
+"id": "tt_7607402004872318230",
+"en": "broccoli contains fermentable fibers and sulfur compounds that can cause gas, whereas the pectin in carrots is gentler.",
+"ro": "broccoliul conține fibre fermentabile și compuși cu sulf care pot cauza gaze, în timp ce pectina din morcovi este mai blândă."
 },
 {
 "id": "tt_7608955387634650382",
@@ -410,6 +765,21 @@
 "ro": "un maxilar relaxat în timpul travaliului este asociat cu un planșeu pelvin mai moale și mai flexibil."
 },
 {
+"id": "tt_7609871069700181279",
+"en": "permanent teeth are about 1.5 to 2.5 times larger than baby teeth, so gaps between primary teeth are a good sign for future jaw space.",
+"ro": "dinții definitivi sunt de 1,5 până la 2,5 ori mai mari decât cei de lapte, astfel că spațiile dintre dinții primari sunt un semn bun pentru spațiul viitor."
+},
+{
+"id": "tt_7610846961410903309",
+"en": "choline, a nutrient found in eggs, helps build a baby's brain during pregnancy, and low levels are linked to fewer neurons.",
+"ro": "colina, un nutrient prezent în ouă, ajută la dezvoltarea creierului bebelușului în timpul sarcinii, iar nivelurile scăzute sunt asociate cu mai puțini neuroni."
+},
+{
+"id": "tt_7610846961410903309",
+"en": "adequate intake of omega-3 fatty acids during pregnancy helps build the baby's brain and has been linked to higher IQ at age four.",
+"ro": "un aport adecvat de acizi grași omega-3 în timpul sarcinii ajută la dezvoltarea creierului bebelușului și este asociat cu un coeficient de inteligență mai mare la vârsta de patru ani."
+},
+{
 "id": "tt_7619916950092713223",
 "en": "perineal massage starting from 34 weeks of pregnancy may reduce the risk of severe birth tears by up to 64%.",
 "ro": "masajul perineal început din săptămâna 34 de sarcină poate reduce riscul de rupturi severe la naștere cu până la 64%."
@@ -418,6 +788,11 @@
 "id": "tt_7621592867466710303",
 "en": "children need one to two hours of social play with peers without adult intervention for healthy development.",
 "ro": "copiii au nevoie de una până la două ore de joacă socială cu alți copii, fără intervenția adulților, pentru o dezvoltare sănătoasă."
+},
+{
+"id": "tt_7626514856023280910",
+"en": "forceps-assisted delivery increases the risk of levator ani avulsion, where the pelvic floor muscle tears off the pubic bone.",
+"ro": "nașterea asistată cu forceps crește riscul de avulsie a mușchiului levator ani, în care mușchiul se desprinde de pe osul pubian."
 },
 {
 "id": "tt_7626827456913378582",
@@ -458,6 +833,11 @@
 "id": "tt_7649163932233501966",
 "en": "aimless, bored time is necessary for children to develop emotional regulation and the ability to take others' perspectives.",
 "ro": "timpul liber, în care copilul se plictisește, este necesar pentru dezvoltarea reglării emoționale și a capacității de a înțelege perspectiva celorlalți."
+},
+{
+"id": "tt_7681332897302842646",
+"en": "research links a child's independent mobility—the ability to move around their neighbourhood without adult supervision—to more frequent outdoor play.",
+"ro": "cercetările asociază mobilitatea independentă a copiilor – capacitatea de a se deplasa în cartier fără supravegherea adulților – cu jocul mai frecvent în aer liber."
 },
 {
 "id": "tt_7686577712818883871",
